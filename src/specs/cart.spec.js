@@ -1,4 +1,73 @@
+const { page } = require('../po/pages/index');
+const testData = require('../test-data/cart.data');
+
 describe('UC-2 Cart Stage Logic', () => {
+    beforeEach(async () => {
+        await browser.reloadSession();
+
+        await page('login').open();
+        await page('login').login.input('userName').setValue('standard_user');
+        await page('login').login.input('password').setValue('secret_sauce');
+        await page('login').login.logInBtn.click();
+    });
+
+
+    testData.forEach((data) => {
+        it(`should update cart for ${data.itemsToAdd.join(', ')}`, async () => {
+
+            // ADD
+            await page('inventory').inventory.addItemsByName(data.itemsToAdd);
+
+            let badge = await page('inventory').primaryHeader.getCartCount();
+            expect(badge).to.equal(data.expectedAfterAdd);
+
+            // REMOVE
+            await page('inventory').inventory.removeItemByName(data.itemToRemove);
+
+            badge = await page('inventory').primaryHeader.getCartCount();
+            expect(badge).to.equal(data.expectedAfterRemove);
+        });
+    });
+});
+/*it(`should update cart for items ${data.itemsToAdd}`, async () => {
+
+    // Add
+    await page('inventory').inventory.addItems(data.itemsToAdd);
+
+    let badge = await page('inventory').primaryHeader.getCartCount();
+    expect(badge).to.equal(data.expectedAfterAdd);
+
+    // Remove
+    await page('inventory').inventory.removeItem(data.itemToRemove);
+
+    badge = await page('inventory').primaryHeader.getCartCount();
+    expect(badge).to.equal(data.expectedAfterRemove);
+});
+});
+});
+/*it('should update cart badge', async () => {
+
+await page('login').open();
+await page('login').login.input('userName').setValue('standard_user');
+await page('login').login.input('password').setValue('secret_sauce');
+await page('login').login.logInBtn.click();
+
+await page('inventory').inventory.addButtons[0].click();
+await page('inventory').inventory.addButtons[1].click();
+let badge = await page('inventory').primaryHeader.cartBadge.getText();
+expect(badge).to.equal('2');
+
+console.log({ 'ExpectedBadge': '2', 'ActualBadge': badge });
+
+await page('inventory').inventory.removeButtons[0].click();
+badge = await page('inventory').primaryHeader.cartBadge.getText();
+expect(badge).to.equal('1');
+
+console.log({ 'ExpectedBadge': '1', 'ActualBadge': badge });
+
+});*/
+
+/*describe('UC-2 Cart Stage Logic', () => {
 
     it('should update cart badge', async () => {
 
@@ -27,4 +96,4 @@ describe('UC-2 Cart Stage Logic', () => {
         expect(badge).to.equal('1');
     });
 
-});
+});*/
