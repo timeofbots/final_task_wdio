@@ -81,14 +81,12 @@ This runs `wdio run src/config/wdio.conf.js`.
   - `SecondaryHeaderComponent` — sort select locator
   - `InventoryComponent` — item interactions, add/remove, price parsing
 
-## 🧾 Allure (optional)
+## 🧾 Allure
 
-If Allure CLI is installed (e.g., `npm i -g allure-commandline`):
+Allure CLI is installed 
 
 npx allure generate --clean
 npx allure open
-
-
 
 ## ✅ Quick Checklist
 
